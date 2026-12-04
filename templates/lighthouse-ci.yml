@@ -1,0 +1,23 @@
+# .github/workflows/lighthouse.yml: Lighthouse on key pages for every pull request, failing on regressions.
+name: Lighthouse
+on: [pull_request]
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://example.com/
+            https://example.com/pricing
+            https://example.com/blog/your-best-post
+          runs: 3
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+# lighthouserc.json:
+# { "ci": { "assert": { "assertions": {
+#   "categories:seo": ["error", {"minScore": 0.95}],
+#   "categories:accessibility": ["warn", {"minScore": 0.9}],
+#   "largest-contentful-paint": ["warn", {"maxNumericValue": 2500}],
+#   "cumulative-layout-shift": ["error", {"maxNumericValue": 0.1}] } } } }

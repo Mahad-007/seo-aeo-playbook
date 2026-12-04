@@ -1,0 +1,16 @@
+# Example: ping IndexNow (and Bing) daily with the pages whose sitemap lastmod changed. Copy into your site's repo.
+# Secrets: INDEXNOW_KEY (also served at https://your-site/<key>.txt), optional BING_API_KEY. Variable: SITE.
+name: IndexNow
+on:
+  schedule: [{ cron: '30 1 * * *' }]
+  workflow_dispatch: {}
+jobs:
+  ping:
+    if: ${{ vars.SITE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: .indexnow-state.json, key: indexnow-${{ github.run_id }}, restore-keys: indexnow- }
+      - run: node scripts/indexnow-changed.mjs
+        env: { SITE: '${{ vars.SITE }}', INDEXNOW_KEY: '${{ secrets.INDEXNOW_KEY }}', BING_API_KEY: '${{ secrets.BING_API_KEY }}' }

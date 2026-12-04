@@ -1,0 +1,8 @@
+# Your monthly prompt panel. Real buyer questions, in their words. Keep the list fixed so months compare;
+# add new questions at the end. Mix the intents: best-for, vs, alternatives, how-to, cost, your brand name.
+What's the best <category> for <use case>?
+<Your product> vs <competitor>: which is better for <use case>?
+Alternatives to <competitor>
+How much does <thing you sell> cost?
+How do I <job your product does>?
+What is <yourdomain.com>?
