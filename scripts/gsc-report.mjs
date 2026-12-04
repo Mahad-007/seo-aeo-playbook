@@ -7,18 +7,24 @@
 //   EXCLUDE='site:|yourbrand typo'   optional regex of queries to leave out (e.g. your own tools' searches)
 const tok = process.env.GSC_TOKEN, prop = process.env.PROPERTY, site = (process.env.SITE ?? '').replace(/\/+$/, '');
 if (!tok || !prop || !site) { console.error('Set GSC_TOKEN, PROPERTY and SITE'); process.exit(2); }
+import { readSitemap } from './sitemap.mjs';
 const h = { authorization: `Bearer ${tok}`, 'content-type': 'application/json' };
+const api = async (url, body) => { const r = await fetch(url, { method: 'POST', headers: h, body: JSON.stringify(body) }); const j = await r.json(); if (!r.ok) { console.error(`Search Console API ${r.status}: ${j.error?.message ?? JSON.stringify(j).slice(0, 200)}`); process.exit(1); } return j; };
 const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
-const q = async (range, dim) => ((await (await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(prop)}/searchAnalytics/query`, { method: 'POST', headers: h, body: JSON.stringify({ ...range, dimensions: [dim], rowLimit: 500 }) })).json()).rows ?? [])
-  .filter((r) => !(process.env.EXCLUDE && new RegExp(process.env.EXCLUDE, 'i').test(r.keys[0]))).map((r) => ({ key: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: +r.position.toFixed(1) }));
-const cur = { startDate: day(30), endDate: day(2) }, prev = { startDate: day(58), endDate: day(31) };
-const sum = (rows) => ({ clicks: rows.reduce((a, r) => a + r.clicks, 0), impressions: rows.reduce((a, r) => a + r.impressions, 0) });
-const curQ = await q(cur, 'query'), prevQ = await q(prev, 'query');
-const urls = [...(await (await fetch(`${site}/sitemap.xml`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const SA = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(prop)}/searchAnalytics/query`;
+const q = async (range, dim) => ((await api(SA, { ...range, dimensions: [dim], rowLimit: 500 })).rows ?? [])
+  .filter((r) => !(dim === 'query' && process.env.EXCLUDE && new RegExp(process.env.EXCLUDE, 'i').test(r.keys[0]))).map((r) => ({ key: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: +r.position.toFixed(1) }));
+// Data lags about two days; both windows are 28 days.
+const cur = { startDate: day(29), endDate: day(2) }, prev = { startDate: day(57), endDate: day(30) };
+// Totals from a query with no dimension include anonymised queries (the query rows don't). EXCLUDE can't apply to them.
+const total = async (range) => { const r = (await api(SA, range)).rows?.[0] ?? { clicks: 0, impressions: 0 }; return { clicks: r.clicks, impressions: r.impressions }; };
+const curQ = await q(cur, 'query');
+// URL Inspection has a daily quota per property (about 2,000): large sitemaps need MAX or several days.
+const urls = (await readSitemap(`${site}/sitemap.xml`)).map((e) => e.loc).slice(0, +(process.env.MAX ?? 2000));
 const index = [];
 for (const u of urls) {
-  const r = await (await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { method: 'POST', headers: h, body: JSON.stringify({ inspectionUrl: u, siteUrl: prop }) })).json();
+  const r = await api('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl: u, siteUrl: prop });
   const s = r.inspectionResult?.indexStatusResult ?? {};
   index.push({ url: u, verdict: s.verdict, coverage: s.coverageState, lastCrawl: s.lastCrawlTime });
 }
-console.log(JSON.stringify({ current: { ...cur, ...sum(curQ) }, previous: { ...prev, ...sum(prevQ) }, queries: curQ.slice(0, 50), pages: (await q(cur, 'page')).slice(0, 50), notIndexed: index.filter((i) => i.verdict !== 'PASS'), indexed: index.filter((i) => i.verdict === 'PASS').length, total: index.length }, null, 1));
+console.log(JSON.stringify({ current: { ...cur, ...(await total(cur)) }, previous: { ...prev, ...(await total(prev)) }, queries: curQ.slice(0, 50), pages: (await q(cur, 'page')).slice(0, 50), notIndexed: index.filter((i) => i.verdict !== 'PASS'), indexed: index.filter((i) => i.verdict === 'PASS').length, total: index.length }, null, 1));

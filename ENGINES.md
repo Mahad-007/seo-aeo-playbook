@@ -1,17 +1,17 @@
 # Engines: where answers come from, and how to be in them
 
-Checked December 2026. Engines change; re-check the linked docs before relying on a detail.
+Last verified 2026-12-04. Engines change quickly (provider deals, quotas, citation shares): re-check the linked docs before relying on a detail.
 
 ## Search engines
 
 | Engine | Results come from | Webmaster tool | Push changes |
 |---|---|---|---|
 | Google | Own index | [Search Console](https://search.google.com/search-console) | Sitemap + links. Not IndexNow. "Request indexing" sparingly. |
-| Bing | Own index | [Bing Webmaster Tools](https://www.bing.com/webmasters) (import from Search Console) | IndexNow; URL Submission API (about 100 URLs a day) |
+| Bing | Own index | [Bing Webmaster Tools](https://www.bing.com/webmasters) (import from Search Console) | IndexNow first (Bing's advice); URL Submission API with a per-site daily quota (check `GetUrlSubmissionQuota`) |
 | DuckDuckGo | "Largely" Bing, plus its own crawler | none | via Bing |
 | Yahoo | Bing | none | via Bing |
 | Ecosia | Bing (everywhere), Google (some regions), its own EU index with Qwant (France) | none | via Bing |
-| Brave Search | Own index (no Bing since 2023) | none; [submit a URL](https://search.brave.com/submit-url) | URL submission |
+| Brave Search | Own index (no Bing since 2023); follows your Googlebot robots rules, no own user agent | none; [submit a URL](https://search.brave.com/submit-url) | URL submission |
 | Yandex | Own index | [Yandex Webmaster](https://webmaster.yandex.com) | IndexNow |
 | Naver, Seznam, Yep | Own indexes | Naver Search Advisor, Seznam Webmaster | IndexNow |
 | Kagi | Licenses Brave, Mojeek, Yandex; buys Google and Bing results | none | via those |
@@ -25,7 +25,7 @@ Checked December 2026. Engines change; re-check the linked docs before relying o
 | ChatGPT search | OpenAI's own index plus partner search providers; rewrites the question into several searches | `OAI-SearchBot` (search: must be allowed), `ChatGPT-User` (fetches for a user), `GPTBot` (training only) | No webmaster report. Links carry `utm_source=chatgpt.com`. Allow OpenAI's published IP ranges at your CDN. |
 | Microsoft Copilot | Bing's index | `Bingbot`; user-time fetches look like Chrome | Bing Webmaster Tools → AI Performance (citations, grounding queries, citation share; no clicks) |
 | Perplexity | Own index plus live fetches | `PerplexityBot` (allow it), `Perplexity-User` (generally ignores robots.txt) | None. Referrer `perplexity.ai` |
-| Claude | Web search powered by Brave | `Claude-SearchBot` (search index), `Claude-User` (fetches for a user), `ClaudeBot` (training) | None. Referrer `claude.ai`. Be in Brave. |
+| Claude | Web search has used Brave since March 2025 (Anthropic subprocessor list); Anthropic also crawls with Claude-SearchBot | `Claude-SearchBot` (search index), `Claude-User` (fetches for a user), `ClaudeBot` (training) | None. Referrer `claude.ai`. Be in Brave. |
 | Grok | xAI web search plus X posts | No official crawler doc; spoofs browser user agents in log tests | None |
 
 ## Citation sources they favour

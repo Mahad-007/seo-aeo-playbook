@@ -1,28 +1,22 @@
-# Search engines
+# One group for everyone: search engines and AI answer bots (Googlebot, Bingbot, Applebot, OAI-SearchBot,
+# ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User...). Brave has no user agent of its own and follows
+# whatever Googlebot may crawl.
+#
+# A crawler obeys only the most specific group that names it, so don't add named groups unless you want that bot
+# treated differently: a named group with just "Allow: /" would also escape every Disallow below.
+#
+# Keep account, checkout and other private pages out of search with <meta name="robots" content="noindex"> on the
+# pages themselves, not with Disallow here: a disallowed page can't be crawled, so its noindex is never seen.
 User-agent: *
 Allow: /
-Disallow: /account/
-Disallow: /checkout/
 
-# Answer engines: these decide whether you can appear in AI answers. Keep them allowed.
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: Claude-SearchBot
-User-agent: Claude-User
-User-agent: Applebot
-User-agent: Bingbot
-User-agent: Googlebot
-Allow: /
-
-# Model training: a separate choice. Blocking these does NOT change search or AI-answer visibility.
-# To opt out of training, change Allow to Disallow.
-User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: CCBot
-Allow: /
+# Optional: opt out of model training only. This doesn't affect Google Search, AI Overviews/AI Mode, ChatGPT search,
+# Perplexity or Claude's search. Google-Extended also controls grounding in Gemini outside Search, so blocking it can
+# remove you from Gemini app answers. Uncomment to opt out.
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: CCBot
+# User-agent: Applebot-Extended
+# Disallow: /
 
 Sitemap: https://example.com/sitemap.xml
