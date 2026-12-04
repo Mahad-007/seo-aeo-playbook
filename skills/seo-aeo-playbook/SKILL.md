@@ -5,10 +5,17 @@ description: Audit and improve a website's search (Google, Bing, Brave) and AI-a
 
 # SEO + AEO playbook
 
-The rules are in the repository this skill ships with (<https://github.com/Mahad-007/seo-aeo-playbook>):
-`GUIDELINES.md` (the rules and their evidence), `ENGINES.md` (where each engine gets answers, bot names, webmaster
-tools), `CHECKLIST.md`, `TOOLS.md`, `SOURCES.md`. Read `GUIDELINES.md` before acting. If the repository isn't next to this
-skill, read it from GitHub.
+Everything this skill needs is in its own folder:
+
+| File | Read it for |
+|---|---|
+| `references/GUIDELINES.md` | The rules, rated by evidence (read it before acting) |
+| `references/ENGINES.md` | Where each search and AI engine gets answers, bot names, robots.txt tokens, webmaster tools |
+| `references/CHECKLIST.md` | Day one, every new page, weekly, monthly |
+| `references/TOOLS.md` | Which repos and skills to use or avoid |
+| `scripts/*.mjs` | Node 18+ scripts, no dependencies: `indexnow-changed`, `gsc-report`, `bing-report`, `ai-bots-from-logs` (each explains its env vars at the top) |
+
+Sources and the full project: <https://github.com/Mahad-007/seo-aeo-playbook>.
 
 ## How to work
 

@@ -1,77 +1,180 @@
-# SEO + AEO playbook
+<p align="center">
+  <img src="assets/banner.png" alt="seo-aeo-playbook: rank in Google, get cited by ChatGPT. An evidence-rated SEO + AEO playbook and agent skill." width="860">
+</p>
 
-How to get a website found in **Google, Bing, DuckDuckGo, Brave** and named in **ChatGPT, Google AI Overviews / AI
-Mode, Gemini, Perplexity, Copilot and Claude**, using rules that have evidence behind them: official documentation,
-studies with data, and people reporting what actually worked for their sites. No tricks, no paid tools.
+<p align="center">
+  <strong>Get found in Google, Bing and Brave. Get named by ChatGPT, Perplexity, Gemini, Copilot and Claude.</strong><br>
+  Every rule rated by evidence. No tricks, no paid tools.
+</p>
 
-Researched in December 2026 from about 100 web sources (Google and Bing docs, peer-reviewed and vendor studies, Reddit, Hacker News
-and dev.to case reports) and a check of the most-starred SEO/GEO repositories and agent skills. Every rule carries an
-evidence rating, and every source is listed.
+<p align="center">
+  <a href="https://github.com/Mahad-007/seo-aeo-playbook/stargazers"><img src="https://img.shields.io/github/stars/Mahad-007/seo-aeo-playbook?style=flat-square&color=1a7f37" alt="Stars"></a>
+  <a href="https://github.com/Mahad-007/seo-aeo-playbook/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/Mahad-007/seo-aeo-playbook/test.yml?style=flat-square&label=tests" alt="Tests"></a>
+  <a href="SOURCES.md"><img src="https://img.shields.io/badge/sources-160%2B-0a66c2?style=flat-square" alt="160+ sources"></a>
+  <a href="INSTALL.md"><img src="https://img.shields.io/badge/works_with-Claude_Code_·_Codex_·_Cursor_·_Gemini_·_ChatGPT-1d2226?style=flat-square" alt="Works with"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT"></a>
+</p>
 
-## What's here
+<p align="center">
+  <a href="#install">Install</a> · <a href="#myth-vs-evidence">Myth vs evidence</a> · <a href="#what-you-get">What you get</a> · <a href="#the-scripts">Scripts</a> · <a href="GUIDELINES.md">The guidelines</a> · <a href="#contributing">Contribute</a>
+</p>
+
+---
+
+Most SEO advice in 2026 is either ten years old or a pitch for an "AI visibility" tool. Add llms.txt. Add schema so
+ChatGPT cites you. Publish a thousand AI pages. Track your "AI ranking". The data says none of that works.
+
+**seo-aeo-playbook** is what does: 35 rules built from Google's and Bing's own documentation, large studies, and people
+on Reddit, Hacker News and dev.to reporting what actually moved their sites. Every rule is rated **strong**, **medium**,
+**weak** or **contested**, and all 160+ sources are listed. Use it as a guide, a checklist, or an
+[Agent Skill](https://agentskills.io) that audits your site and fixes what it can.
+
+## Install
+
+```bash
+npx skills add Mahad-007/seo-aeo-playbook
+```
+
+Or in Claude Code: `/plugin marketplace add Mahad-007/seo-aeo-playbook`, then `/plugin install seo-aeo-playbook@seo-aeo-playbook`.
+
+Or just tell your agent:
+
+```text
+Install the seo-aeo-playbook skill from https://github.com/Mahad-007/seo-aeo-playbook. Follow the repo's AGENTS.md.
+```
+
+**No agent?** Paste [`PROMPT.md`](PROMPT.md) into ChatGPT, Gemini or Claude.ai, or read [GUIDELINES.md](GUIDELINES.md)
+and work through [CHECKLIST.md](CHECKLIST.md). More options in [INSTALL.md](INSTALL.md).
+
+## Use
+
+Ask in your own words:
+
+> audit the SEO and AI visibility of https://mysite.com
+
+> why is this page "Crawled – currently not indexed"?
+
+> how do I get my SaaS mentioned when people ask ChatGPT for the best tools?
+
+> set up Bing Webmaster Tools and IndexNow for this site
+
+## Myth vs evidence
+
+| What you'll hear | What the evidence says | Rating |
+|---|---|---|
+| Add an llms.txt so AI can read you | Google ignores it; 97% of llms.txt files "received zero traffic" in a month; no effect across 300k domains | Strong |
+| Add schema markup to get cited by AI | No significant change in a controlled test; live AI fetchers read visible text, not JSON-LD. Keep schema for rich results | Medium |
+| Publish lots of AI pages fast | Heavily AI pages are indexed less (40% vs 49%) and get 2–3x fewer impressions; programmatic spikes fade after about six weeks | Strong |
+| Backlinks are what AI engines reward | Across 75k brands, web **mentions** correlate 0.664 with AI Overview mentions; backlinks 0.218 | Medium |
+| Track your position in ChatGPT | The same list of brands repeats under 1% of the time. Track **mention rate** over many runs | Strong |
+| SEO is dead, AI answers replaced it | AI Overviews and AI Mode retrieve from Google's index, Copilot from Bing's, Claude's web search from Brave's. Indexing comes first | Strong |
+| Blocking GPTBot hurts your search ranking | Training bots and search bots are separate. ChatGPT search depends on `OAI-SearchBot` | Strong |
+
+Full reasoning, numbers and sources in [GUIDELINES.md](GUIDELINES.md#9-myths-and-things-that-dont-work).
+
+## What you get
+
+**The playbook, in five moves:**
+
+1. **Be in every index.** Server-rendered pages, one canonical URL each, a real sitemap, search and answer bots
+   allowed, Search Console *and* Bing Webmaster Tools, IndexNow on every change, Brave submission.
+2. **Pick queries a young site can win.** Exact questions and comparisons where today's results are thin, old or forum
+   threads. One page per question.
+3. **Say something only you can say.** Your data, tests, prices and mistakes, near the top, facts in visible text,
+   sources cited.
+4. **Get mentioned by real people where engines look.** Roundups, review sites, YouTube, community answers as yourself,
+   and internal links to every new page.
+5. **Measure mention rates, not "AI rankings".** Weekly search data and index coverage; a monthly panel of real buyer
+   prompts on each engine.
+
+**The skill,** when your agent runs it, measures first (Search Console, Bing, `site:` checks, server logs, Lighthouse),
+maps every finding to a rule, fixes what's in reach, tells the engines about the changes, and reports what it couldn't
+verify and what only you can do. It won't create pages in bulk, buy links, or sell you llms.txt and schema as AI levers.
 
 | File | What it is |
 |---|---|
-| [GUIDELINES.md](GUIDELINES.md) | The rules, rated strong / medium / weak / contested, with the numbers behind them |
+| [GUIDELINES.md](GUIDELINES.md) | 35 rules with evidence ratings and numbers |
 | [CHECKLIST.md](CHECKLIST.md) | Day one, every new page, weekly, monthly |
 | [ENGINES.md](ENGINES.md) | Where each search and AI engine gets its answers, bot names, robots.txt tokens, webmaster tools |
-| [TOOLS.md](TOOLS.md) | Which repos and agent skills to use, keep for reference, or avoid (and why) |
-| [SOURCES.md](SOURCES.md) | Every source, grouped |
-| [scripts/](scripts) | No-dependency Node scripts: IndexNow for changed pages, Bing and Search Console reports, AI bots from server logs |
-| [templates/](templates) | robots.txt, a monthly AI prompt panel, Lighthouse CI and daily IndexNow GitHub workflows |
-| [skills/seo-aeo-playbook](skills/seo-aeo-playbook/SKILL.md) | A Claude Code skill that audits and improves a site by these rules |
+| [TOOLS.md](TOOLS.md) | Repos and agent skills to adopt, keep for reference, or avoid, and why |
+| [SOURCES.md](SOURCES.md) | 160+ sources: official docs, studies, practitioner reports |
+| [`SKILL.md`](skills/seo-aeo-playbook/SKILL.md) | The workflow the agent follows |
+| [`PROMPT.md`](PROMPT.md) | The audit as one paste-in prompt |
+| [templates/](templates) | robots.txt, a monthly AI prompt panel, Lighthouse CI and IndexNow GitHub workflows |
 
-## The short version
+## The scripts
 
-1. **Be in every index.** AI answers are built on search indexes: Google's for AI Overviews and Gemini, Bing's for
-   Copilot (and partly ChatGPT), Brave's for Claude (since March 2025). Server-render pages, one canonical URL each, a real sitemap, allow
-   the search and answer bots in robots.txt, set up Search Console *and* Bing Webmaster Tools, ping IndexNow on changes.
-2. **Pick queries a new site can win.** Exact questions and comparisons where today's results are thin, old or forum
-   threads. One page per question.
-3. **Say something only you can say.** Your data, tests, prices, timings and mistakes, answered near the top, facts in visible text, sources cited.
-4. **Get mentioned by real people where engines look.** Brand mentions correlate with AI visibility far more than
-   backlinks. Honest roundups, review sites, YouTube, community answers as yourself. Internal links for every new page.
-5. **Measure mention rates, not "AI rankings".** Weekly search data and index coverage; monthly a fixed panel of buyer
-   questions run several times on each engine.
-
-And the things that don't work: llms.txt, schema "for AI", content chunking, bulk AI pages, bought links, DR/DA chasing,
-date-only refreshes. Details and evidence in [GUIDELINES.md](GUIDELINES.md#9-myths-and-things-that-dont-work).
-
-## Use it
-
-**As a person:** read GUIDELINES.md once, then work through CHECKLIST.md.
-
-**With scripts** (Node 18+, no installs):
+Node 18+, zero dependencies, each documented at the top. They work on their own, no agent needed.
 
 ```bash
+cd skills/seo-aeo-playbook/scripts
+
 # Tell Bing, Yandex, Seznam, Naver and Yep about pages that changed since the last run
-SITE=https://example.com INDEXNOW_KEY=<32 hex chars, also served at /<key>.txt> node scripts/indexnow-changed.mjs
+SITE=https://example.com INDEXNOW_KEY=<key served at /<key>.txt> node indexnow-changed.mjs
 
-# Bing: top queries and pages over 28 days, crawl issues (API key: Bing Webmaster Tools → Settings → API access)
-BING_API_KEY=... SITE=https://example.com/ node scripts/bing-report.mjs 28
+# Google: last 28 days vs the 28 before, plus the index status of every sitemap URL
+GSC_TOKEN=... PROPERTY=sc-domain:example.com SITE=https://example.com node gsc-report.mjs
 
-# Google: 28 days vs the 28 before, plus index status of every sitemap URL
-# Token: a service account added as a user on the Search Console property (Search Console API enabled in its project)
-GSC_TOKEN=$(gcloud auth print-access-token --impersonate-service-account=SA_EMAIL \
-  --scopes=https://www.googleapis.com/auth/webmasters.readonly) \
-  PROPERTY=sc-domain:example.com SITE=https://example.com node scripts/gsc-report.mjs
+# Bing: top queries and pages, crawl issues, submission quota
+BING_API_KEY=... SITE=https://example.com/ node bing-report.mjs
 
 # Which AI bots read your pages, and which AI assistants sent visitors
-cat access.log | node scripts/ai-bots-from-logs.mjs
+cat access.log | node ai-bots-from-logs.mjs
 ```
 
-For the daily IndexNow workflow, copy both `templates/indexnow-workflow.yml` (to `.github/workflows/`) and
-`scripts/indexnow-changed.mjs` into your site's repository, and gitignore `.indexnow-state.json`.
+Example output of the last one:
 
-**With Claude Code:** copy `skills/seo-aeo-playbook` into `~/.claude/skills/` and ask for an SEO/AEO audit of your
-site. The skill measures first, maps findings to the rules, fixes what it can and reports what only you can do.
+```json
+{
+  "bots": {
+    "OAI-SearchBot": { "hits": 12, "pages": { "/robots.txt": 9, "/": 3 } },
+    "PerplexityBot": { "hits": 35, "pages": { "/": 7, "/pricing": 4 } }
+  },
+  "aiReferrals": { "chatgpt.com": { "/blog/how-to": 1 } }
+}
+```
 
-## Caveats
+Setup for each (IndexNow key, Search Console service account, Bing API key) is in [INSTALL.md](INSTALL.md#scripts).
 
-Search and AI engines change monthly. Most AI-visibility studies are by companies that sell tracking tools and show
-correlation, not cause; the guidelines say so where it matters. If a rule here conflicts with Google's or Bing's own
-current guidelines, theirs win. Pull requests with better evidence are welcome.
+## FAQ
 
-## License
+**Is AEO/GEO different from SEO?** Mostly not. Google says optimising for its AI features "is still SEO", and every AI
+engine retrieves from a search index first. What's different: brand mentions matter more, freshness matters more
+(except in AI Overviews), and you measure with mention rates instead of positions.
 
-MIT
+**How long until it works?** A few pages get indexed within days. A new domain usually sees 2–4 flat months on Google,
+first long-tail traction around months 3–5, and compounding after that. Bing and the engines it feeds can send traffic
+within weeks.
+
+**Will the skill change my site?** Only if you let it. It measures first and explains each change. It never creates
+pages in bulk, buys links or posts anywhere for you.
+
+**How current is it?** Researched December 2026. Engines change monthly, so every time-sensitive claim carries its date
+and source. [Flagging an outdated claim](https://github.com/Mahad-007/seo-aeo-playbook/issues/new?template=outdated.yml)
+is the most useful contribution.
+
+## Contributing
+
+The playbook is only as good as its evidence. The easiest ways to help:
+
+- [Share a result](https://github.com/Mahad-007/seo-aeo-playbook/issues/new?template=evidence.yml): something that moved (or didn't move) your site, with numbers
+- [Flag an outdated claim](https://github.com/Mahad-007/seo-aeo-playbook/issues/new?template=outdated.yml) with a newer, dated source
+- Add an engine to ENGINES.md, a script, or a translation
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Star history
+
+<a href="https://star-history.com/#Mahad-007/seo-aeo-playbook&Date">
+  <img src="https://api.star-history.com/svg?repos=Mahad-007/seo-aeo-playbook&type=Date" alt="Star history" width="600">
+</a>
+
+## Author
+
+Built by [Mahad](https://github.com/Mahad-007) while doing the SEO and AEO for his own product,
+[Launch Videos](https://launchvideos.app): launch videos built from your real product. Its weekly and monthly checks
+run on these rules.
+
+If this saved you from buying another "AI visibility" tool, a ⭐ helps other people find it.
+
+MIT licensed.

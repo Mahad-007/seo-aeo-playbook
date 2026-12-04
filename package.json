@@ -1,0 +1,13 @@
+{
+  "name": "seo-aeo-playbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence-rated SEO + AEO playbook and agent skill",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/",
+    "sync": "node tests/sync.mjs"
+  },
+  "license": "MIT"
+}

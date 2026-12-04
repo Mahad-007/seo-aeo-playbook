@@ -17,8 +17,8 @@ weigh watchers, issue activity, maintainer replies, independent tests and downlo
 | [JustinBeckwith/linkinator](https://github.com/JustinBeckwith/linkinator) | Broken-link crawl in CI | `npx linkinator https://example.com --recurse` |
 | [GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals) | Real-user LCP/INP/CLS | Optional RUM beacon |
 | Search Console API via [googleapis](https://github.com/googleapis/google-api-nodejs-client) | Search analytics, URL Inspection (~2,000/day per property) | Call directly; don't hand your Google token to a hosted third party |
-| [Bing Webmaster API](https://learn.microsoft.com/en-us/bingwebmaster/getting-access) | Query and page stats, crawl issues, URL submission | REST + API key (Settings → API access). No maintained Node client exists; [scripts/bing-report.mjs](scripts/bing-report.mjs) is enough |
-| [IndexNow](https://www.indexnow.org/documentation) | Push changed URLs to Bing, Yandex, Seznam, Naver, Yep | One POST; [scripts/indexnow-changed.mjs](scripts/indexnow-changed.mjs) |
+| [Bing Webmaster API](https://learn.microsoft.com/en-us/bingwebmaster/getting-access) | Query and page stats, crawl issues, URL submission | REST + API key (Settings → API access). No maintained Node client exists; [scripts/bing-report.mjs](skills/seo-aeo-playbook/scripts/bing-report.mjs) is enough |
+| [IndexNow](https://www.indexnow.org/documentation) | Push changed URLs to Bing, Yandex, Seznam, Naver, Yep | One POST; [scripts/indexnow-changed.mjs](skills/seo-aeo-playbook/scripts/indexnow-changed.mjs) |
 
 ## Reference only
 

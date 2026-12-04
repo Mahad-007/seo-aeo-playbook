@@ -11,7 +11,7 @@ Tick these off in order. Each line links to the rule it comes from in [GUIDELINE
 - [ ] `curl -A "OAI-SearchBot"`, `-A "PerplexityBot"` and `-A "Bingbot"` on a page all return 200 through your CDN (3).
 - [ ] Google Search Console: Domain property verified, sitemap submitted (4).
 - [ ] Bing Webmaster Tools: imported from Search Console; sitemap shows as read with the right URL count (5).
-- [ ] IndexNow key (8–128 hex chars) served as plain text at `/<key>.txt`, same host as the sitemap URLs; a POST after each deploy ([scripts/indexnow-changed.mjs](scripts/indexnow-changed.mjs)) (6).
+- [ ] IndexNow key (8–128 hex chars) served as plain text at `/<key>.txt`, same host as the sitemap URLs; a POST after each deploy ([scripts/indexnow-changed.mjs](skills/seo-aeo-playbook/scripts/indexnow-changed.mjs)) (6).
 - [ ] Brave: search `site:yourdomain`; submit the home and money pages at search.brave.com/submit-url (7).
 - [ ] Title, description, one H1, author byline and author page, About and Contact with a real company name (16).
 - [ ] Lighthouse mobile: SEO ≥ 95, accessibility ≥ 90, LCP < 2.5 s, CLS < 0.1 (26).
@@ -31,7 +31,7 @@ Tick these off in order. Each line links to the rule it comes from in [GUIDELINE
 - [ ] Google + Bing: clicks, impressions, position per page and query; compare with last week (30).
 - [ ] Index coverage of every sitemap URL; fix or improve anything "Crawled – currently not indexed" (8).
 - [ ] Bing crawl issues; broken links; Lighthouse on key pages (30).
-- [ ] AI bot reads and AI referrals from server logs ([scripts/ai-bots-from-logs.mjs](scripts/ai-bots-from-logs.mjs)) (30).
+- [ ] AI bot reads and AI referrals from server logs ([scripts/ai-bots-from-logs.mjs](skills/seo-aeo-playbook/scripts/ai-bots-from-logs.mjs)) (30).
 - [ ] Pages at positions 11–30 with impressions: improve them first (more distinct, better internal links).
 
 ## Monthly

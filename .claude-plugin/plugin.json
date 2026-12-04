@@ -1,0 +1,10 @@
+{
+  "name": "seo-aeo-playbook",
+  "version": "1.0.0",
+  "description": "Evidence-rated SEO + AEO: rank in Google, Bing and Brave, get cited by ChatGPT, Perplexity, Gemini, Copilot and Claude. Audit workflow plus zero-dependency scripts.",
+  "author": { "name": "Mahad", "url": "https://github.com/Mahad-007" },
+  "homepage": "https://github.com/Mahad-007/seo-aeo-playbook",
+  "repository": "https://github.com/Mahad-007/seo-aeo-playbook",
+  "license": "MIT",
+  "keywords": ["seo", "aeo", "geo", "ai-search", "indexnow", "search-console", "bing-webmaster"]
+}

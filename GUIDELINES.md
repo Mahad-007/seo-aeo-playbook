@@ -48,7 +48,7 @@ If you're not indexed, no amount of "AEO" helps.
    its results arrived via IndexNow; it doesn't rank them higher. Google doesn't use IndexNow. A 404 on your key file
    silently breaks it. Setup: generate a key of 8–128 hex characters, serve it as plain text at `/<key>.txt` (check it
    returns 200), use the same host as your sitemap URLs (`www.` vs apex mismatches are rejected). Script:
-   [scripts/indexnow-changed.mjs](scripts/indexnow-changed.mjs).
+   [scripts/indexnow-changed.mjs](skills/seo-aeo-playbook/scripts/indexnow-changed.mjs).
 7. **Brave Search** runs its own index (and has powered Claude's web search since March 2025). Submit new important
    pages at <https://search.brave.com/submit-url>. It has no user agent of its own: it crawls only what your Googlebot
    rules allow, and it honours `noindex` (robots.txt alone doesn't keep a page out of its index).
@@ -130,7 +130,7 @@ tokens, its webmaster tool and reports.
 
 30. **Weekly**: Google and Bing clicks, impressions and positions per page and query; index coverage of every sitemap URL;
     Bing crawl issues; AI bot reads and AI referrals from your server logs
-    ([scripts/ai-bots-from-logs.mjs](scripts/ai-bots-from-logs.mjs)).
+    ([scripts/ai-bots-from-logs.mjs](skills/seo-aeo-playbook/scripts/ai-bots-from-logs.mjs)).
 31. **First-party AI reports**: Search Console's Generative AI performance report (AI Overviews and AI Mode clicks and
     impressions) and Bing Webmaster Tools' AI Performance (citations, grounding queries, citation share; no clicks).
 32. **Referrals**: GA4's "AI Assistant" channel, plus a regex on the referrer:

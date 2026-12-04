@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "seo-aeo-playbook",
+  "description": "Evidence-rated SEO + AEO playbook and audit skill.",
+  "owner": { "name": "Mahad", "url": "https://github.com/Mahad-007" },
+  "plugins": [
+    {
+      "name": "seo-aeo-playbook",
+      "description": "Audit and improve search and AI-answer visibility with evidence-rated rules.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

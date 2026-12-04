@@ -1,0 +1,13 @@
+name: Script or skill bug
+description: A script errors, gives wrong numbers, or the skill misbehaves
+title: "[bug] "
+labels: [bug]
+body:
+  - type: input
+    id: what
+    attributes: { label: Script or skill, placeholder: "indexnow-changed.mjs" }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: What you ran and what happened, description: "Command (without secrets), output, Node version." }
+    validations: { required: true }

@@ -1,0 +1,13 @@
+name: Flag an outdated or wrong claim
+description: A rule, number or engine detail that's no longer true
+title: "[outdated] "
+labels: [outdated]
+body:
+  - type: input
+    id: where
+    attributes: { label: File and the exact sentence, placeholder: "ENGINES.md: 'Claude's web search has used Brave since March 2025'" }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: The newer source, description: "Link and date. Official documentation wins over studies; studies win over anecdotes." }
+    validations: { required: true }

@@ -1,0 +1,19 @@
+name: Share a result
+description: Something that moved (or didn't move) your site's search or AI visibility
+title: "[result] "
+labels: [evidence]
+body:
+  - type: textarea
+    id: change
+    attributes: { label: What you changed, description: "The page, the change, and the date." }
+    validations: { required: true }
+  - type: textarea
+    id: numbers
+    attributes: { label: Before and after, description: "Numbers with dates: impressions, clicks, positions, index status, AI mentions. Screenshots welcome." }
+    validations: { required: true }
+  - type: textarea
+    id: confounders
+    attributes: { label: What else changed at the same time, description: "Core updates, other pages, links, launches." }
+  - type: input
+    id: rule
+    attributes: { label: Which rule it supports or contradicts, placeholder: "GUIDELINES.md rule 10" }
